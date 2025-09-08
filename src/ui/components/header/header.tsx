@@ -35,8 +35,8 @@ export function Header({ showAuth = true }: HeaderProps) {
     { href: "/dashboard/stats", name: "Stats" },
     { href: "/dashboard/profile", name: "Profile" },
     { href: "/dashboard/settings", name: "Settings" },
+    { href: "/admin/summary", name: "Admin " },
     { href: "/dashboard/uploads", name: "Uploads" },
-    { href: "/admin/summary", name: "Admin" },
   ];
 
   const isDashboard =
@@ -88,10 +88,6 @@ export function Header({ showAuth = true }: HeaderProps) {
                       </li>
                     ))
                   : navigation.map((item) => {
-                      const isActive =
-                        pathname === item.href ||
-                        (item.href !== "/" && pathname?.startsWith(item.href));
-
                       return (
                         <li key={item.name}>
                           <Link
@@ -100,7 +96,8 @@ export function Header({ showAuth = true }: HeaderProps) {
                                 text-sm font-medium transition-colors
                                 hover:text-primary
                               `,
-                              isActive
+                              pathname === item.href ||
+                        (item.href !== "/1" && pathname?.startsWith(item.href))
                                 ? "font-semibold text-primary"
                                 : "text-muted-foreground",
                             )}
